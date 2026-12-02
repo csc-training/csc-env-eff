@@ -95,17 +95,16 @@ Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creati
 
 # BUs are also a metric for comparing usage efficiency
 
-- Different resources have different rates
-   - 1 CPU core hour on Roihu equals 0.75 CPU BU
-   - 1 GPU card hour on Roihu equals 200 GPU BU
-   - 1 CPU node hour on Roihu either 288 (on M node) or 576 (on L node) CPU BU
-   - 1 GiB hour of Memory on Roihu equals 0.375 CPU BU
-   - 1 TiB hour of disk quota (`/scratch`) on Roihu equals 6 Storage BU
-      - [The billing differs from disk area to disk area](https://docs.csc.fi/computing/hpc-billing/#storage)
-      - Storage is billed based on the amount of data stored, not by the size of storage quota
-   - 1 used TiB hour in Allas equals 1.05 Storage BU (i.e. 1 TiB of data consumes 9198 Storage BU per year)
-   - [This and other service billing information in Docs CSC](https://docs.csc.fi/accounts/billing/)
-     - For LUMI billing policy, [see the LUMI documentation](https://docs.lumi-supercomputer.eu/runjobs/lumi_env/billing/)
+- Each resource type has its own BU type and rate
+   - CPU jobs: billed by cores **or** memory, whichever costs more
+      - 1 core hour = 0.75 CPU BU, 1 GiB hour of memory = 0.375 CPU BU, 1 full M node hour = 288 CPU BU
+   - 1 GPU hour = 200 GPU BU (cores and memory included)
+   - Reserved fast local storage costs 0.02 BU/GiB-h. `$TMPDIR` is free.
+      - Applies to both [node-local NVMe](https://docs.csc.fi/supercomputing/disk/#reserved-local-scratch-storage) and [disaggregated storage](https://docs.csc.fi/supercomputing/disk/#disaggregated-storage)
+   - Storage is billed per TiB of stored data (not quota)
+      - `/scratch` 6 BU/TiB-h, `/projappl` and home 10 BU/TiB-h
+      - Allas 1.05 BU/TiB-h (≈ 9200 BU per TiB per year)
+   - More billing info in Docs CSC: [Roihu](https://docs.csc.fi/supercomputing/hpc-billing/), [other services](https://docs.csc.fi/accounts/billing/), [LUMI](https://docs.lumi-supercomputer.eu/runjobs/lumi_env/billing/)
 
 # Before starting large-scale calculations
 
