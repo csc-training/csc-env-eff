@@ -98,7 +98,7 @@ Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creati
 - Different resources have different rates
    - 1 CPU core hour on Roihu equals 0.75 CPU BU
    - 1 GPU card hour on Roihu equals 200 GPU BU
-   - 1 CPU node hour on Roihu equals 288 CPU BU
+   - 1 CPU node hour on Roihu either 288 (on M node) or 576 (on L node) CPU BU
    - 1 GiB hour of Memory on Roihu equals 0.375 CPU BU
    - 1 TiB hour of disk quota (`/scratch`) on Roihu equals 6 Storage BU
       - [The billing differs from disk area to disk area](https://docs.csc.fi/computing/hpc-billing/#storage)
@@ -134,6 +134,7 @@ Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creati
    - [Scaling of a job over several cores and nodes](https://docs.csc.fi/computing/running/performance-checklist/#perform-a-scaling-test)
       - Parallel jobs must always benefit from all requested resources
       - When you double the number of cores, the job should run _at least_ 1.5x faster
+- Check [Job monitoring app](https://docs.csc.fi/supercomputing/performance/#job-monitoring-app) and pay attention to the efficiency banner displayed after login
 
 # `seff` examples
 

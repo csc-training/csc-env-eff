@@ -62,7 +62,9 @@ Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creati
    - For example, the [`gromacs` module](https://docs.csc.fi/apps/gromacs/)
 - A module might contain only one program (*e.g.* `gromacs`), while some provide a collection of applications
    - For example, [`python-data`](https://docs.csc.fi/apps/python-data/) or [`r-env`](https://docs.csc.fi/apps/r-env/)
-
+- Some software are available as part of larger module collection
+   - For example, most bio-software can be loaded after loading bigger `bio-apps` module
+ 
 # Separate modules for Roihu-CPU and Roihu-GPU
 
 - Some modules are only available for Roihu-CPU, while others are only for Roihu-GPU
