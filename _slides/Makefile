@@ -31,8 +31,10 @@ PDFS:=$(patsubst %.md,%.pdf,$(LECTURES))
 all: $(PDFS)
 	echo -c $(TITLE) -o $(PRESS) -h $(HANDOUT) -- $(PDFS)
 
+# slidefactory names embedded output *.embedded.html; rename it to *.html
 %.html:%.md
 	$(SLIDEFACTORY) slides --theme $(THEME) --format html-embedded $<
+	mv $*.embedded.html $@
 
 %.pdf:%.md
 	$(SLIDEFACTORY) slides --theme $(THEME) --format pdf $<
