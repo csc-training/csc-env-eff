@@ -1,5 +1,4 @@
 ---
-theme: csc-eurocc-2019
 lang: en
 ---
 

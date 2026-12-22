@@ -20,8 +20,10 @@ TITLE=Title.pdf
 PRESS=csc-env-press.pdf
 HANDOUT=csc-env--handout.pdf
 
-#PANDOC=$(HOME)/bin/pandoc-eurocc.sif
-PANDOC=pandoc-eurocc.sif   # Cases when pandoc is elsewhere and that folder is in PATH
+# slidefactory container image, https://github.com/csc-training/slidefactory
+# Get it with: apptainer pull slidefactory.sif docker://ghcr.io/csc-training/slidefactory:3.7.0
+SLIDEFACTORY=slidefactory.sif   # Assumes the image is in PATH; otherwise give the full path
+THEME=eurocc
 
 HTMLS:=$(patsubst %.md,%.html,$(LECTURES))
 PDFS:=$(patsubst %.md,%.pdf,$(LECTURES))
@@ -30,10 +32,10 @@ all: $(PDFS)
 	echo -c $(TITLE) -o $(PRESS) -h $(HANDOUT) -- $(PDFS)
 
 %.html:%.md
-	$(PANDOC) -s $<
+	$(SLIDEFACTORY) slides --theme $(THEME) --format html-embedded $<
 
-%.pdf:%.html
-	echo $<
+%.pdf:%.md
+	$(SLIDEFACTORY) slides --theme $(THEME) --format pdf $<
 
 .PHONY: clean
 
