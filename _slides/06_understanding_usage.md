@@ -20,7 +20,7 @@ lang: en
 - Typically, the cores run out before the memory does
 - Sometimes a job uses only one core, but will consume all memory
    - No further jobs will fit in the node
-   - If the job is _not_ using the memory (just reserving it), resources are wasted
+   - If the job is _not_ using reserved the memory, resources are wasted
 </div>
 <div class="column">
 ![](img/node-cpu-full.svg "Node cpu full"){width=45%}
@@ -30,18 +30,17 @@ lang: en
 # Slurm accounting: batch job resource usage 1/2
 
 <div class="column">
-- Resource usage can be queried with `seff <slurm jobid>`
-- Points to pay attention to:
-   - Low CPU Efficiency:
-      - Too many cores requested?
-      - Cores waiting for other processes?
-      - Cores waiting for data from disk?
-      - Cores spread over too many nodes?
-   - Low Memory Efficiency:
-      - Too much memory requested?
-      - Lots of caveats here
-   - Low GPU efficiency:
-      - Better to use CPUs? Disk I/O?
+- Resource usage can be queried with `seff <slurm jobid>`. Check:
+  - Low CPU Efficiency:
+    - Too many cores requested?
+    - Cores waiting for other processes?
+    - Cores waiting for data from disk?
+    - Cores spread over too many nodes?
+  - Low Memory Efficiency:
+    - Too much memory requested?
+    - Lots of caveats here
+  - Low GPU efficiency:
+    - Better to use CPUs? Disk I/O?
 </div>
 <div class="column">
 ![](img/seff-output-new.png "Seff output"){width=90%}
