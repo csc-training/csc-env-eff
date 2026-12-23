@@ -1,22 +1,9 @@
 ---
-theme: csc-eurocc-2019
+title: "Understanding resource usage"
+license: by-sa
+license-note: "All materials (c) 2020-2026 by CSC – IT Center for Science Ltd. This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 Unported License."
 lang: en
 ---
-
-# Understanding resource usage {.title}
-
-This lecture helps you to optimize your resource usage in CSC's HPC environment.
-
-<div class="column">
-![](https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-sa.png)
-</div>
-<div class="column">
-<small>
-All materials (c) 2020-2026 by CSC – IT Center for Science Ltd.
-This work is licensed under a **Creative Commons Attribution-ShareAlike** 4.0
-Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creativecommons.org/licenses/by-sa/4.0/)
-</small>
-</div>
 
 # Optimal usage on multi-user computing platforms
 
@@ -33,7 +20,7 @@ Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creati
 - Typically, the cores run out before the memory does
 - Sometimes a job uses only one core, but will consume all memory
    - No further jobs will fit in the node
-   - If the job is _not_ using the memory (just reserving it), resources are wasted
+   - If the job is _not_ using reserved the memory, resources are wasted
 </div>
 <div class="column">
 ![](img/node-cpu-full.svg "Node cpu full"){width=45%}
@@ -43,18 +30,17 @@ Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creati
 # Slurm accounting: batch job resource usage 1/2
 
 <div class="column">
-- Resource usage can be queried with `seff <slurm jobid>`
-- Points to pay attention to:
-   - Low CPU Efficiency:
-      - Too many cores requested?
-      - Cores waiting for other processes?
-      - Cores waiting for data from disk?
-      - Cores spread over too many nodes?
-   - Low Memory Efficiency:
-      - Too much memory requested?
-      - Lots of caveats here
-   - Low GPU efficiency:
-      - Better to use CPUs? Disk I/O?
+- Resource usage can be queried with `seff <slurm jobid>`. Check:
+  - Low CPU Efficiency:
+    - Too many cores requested?
+    - Cores waiting for other processes?
+    - Cores waiting for data from disk?
+    - Cores spread over too many nodes?
+  - Low Memory Efficiency:
+    - Too much memory requested?
+    - Lots of caveats here
+  - Low GPU efficiency:
+    - Better to use CPUs? Disk I/O?
 </div>
 <div class="column">
 ![](img/seff-output-new.png "Seff output"){width=90%}

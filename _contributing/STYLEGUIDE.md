@@ -10,7 +10,11 @@
 - For slides, see this
   [syntax guide](https://github.com/csc-training/slidefactory-template/blob/master/guide/syntax-guide.md)
   and this [Markdown example slide set](../_slides/example.md).
-  - Please use the `csc-eurocc-2019` theme.
+  - Build the slides with the `eurocc` theme of
+    [slidefactory](https://github.com/csc-training/slidefactory)
+    (see [instructions](MD_INTO_HTML.md)).
+  - Put the title and licence in the front matter, as in the existing
+    slide sets (`title:`, `license: by-sa` and `license-note:`).
 - When in doubt, check how other pages are formatted.
 
 ## Organizing content
