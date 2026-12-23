@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Understanding resource usage with sacct and seff
+title: Understanding resource usage of finished jobs
 parent: 6. Batch job resource usage
 grand_parent: Part 1
 nav_order: 1
@@ -9,13 +9,15 @@ has_toc: false
 permalink: /hands-on/batch_resources/tutorial_sacct_and_seff.html
 ---
 
-# Using `sacct` and `seff` to understand resource usage of finished jobs
+# Understanding resource usage of finished jobs
 
-💬 In this tutorial we look at the `seff` and `sacct` commands. The tutorial should be done on Roihu.
+💬 In this tutorial we look at the `seff` and `sacct` commands, and the Job monitoring app in the Roihu web interface. The tutorial should be done on Roihu.
 
 💭 `seff` shows detailed data on used resources in an easy-to-read format, but can only show one job at a time.
 
 💭 `sacct` is useful when you want to look at a listing of jobs, but by default it only shows minimal data.
+
+💭 The [Job monitoring app](https://docs.csc.fi/supercomputing/performance/#job-monitoring-app) shows the efficiency of your recent jobs, and how their resource usage changed over time.
 
 ## Get details about batch jobs
 
@@ -137,7 +139,25 @@ permalink: /hands-on/batch_resources/tutorial_sacct_and_seff.html
    sacct -o jobname,jobid,reqmem,maxrss,timelimit,elapsed,state -j <slurmjobid>    # replace <slurmjobid> with the actual job ID
    ```
 
-💭 Note that in this case we can not use the `-X` option as we want to see the memory usage for each step.
+   💭 Note that in this case we can not use the `-X` option as we want to see the memory usage for each step.
+
+## Examining the job in the Job monitoring app
+
+☝🏻 The app shows only your own jobs. If you skipped running the test job, look at some other job you have run recently.
+
+1. Log in to the [Roihu web interface](https://www.roihu.csc.fi).
+2. Select *Jobs* > *Job monitoring* in the top navigation bar. The app lists your completed jobs from the last 60 days.
+3. Find the sub jobs of your array job and check their CPU and memory efficiency (columns *CPU %* and *Mem %*). Values below 50% are red, values from 50% to below 75% are yellow, and values of 75% or more are green.
+
+   ☝🏻 Reports become available a few minutes after a job has finished. Jobs that ran for less than a minute are not recorded, so some sub jobs may be missing.
+
+4. Select a job ID to open the report of that job.
+
+   - Does the report say that your resource requests need attention?
+   - How did the memory usage change during the job?
+   - Are the efficiency values close to those given by `seff`?
+
+💡 The values can differ slightly from `seff`, because the two tools measure the usage in different ways.
 
 ## Adjusting the job-file
 
@@ -160,7 +180,22 @@ permalink: /hands-on/batch_resources/tutorial_sacct_and_seff.html
    ```
 
 4. Use `seff` and `sacct` to look at the jobs. How much memory and time did they use?
+5. If you ran the jobs yourself, compare them to the original ones in the Job monitoring app. Did the memory efficiency improve?
+
+## Checking your overall efficiency
+
+💬 When you log in to Roihu with SSH, an [efficiency banner](https://docs.csc.fi/supercomputing/performance/#efficiency-banner-at-login) summarizes the efficiency of your jobs over the last week, the last month and all time.
+
+- The efficiency of a job is the highest of its CPU, memory and GPU efficiency. Jobs on the `interactive` and `gpuinteractive` partitions are not counted.
+- The rating is based on your average efficiency over the last month: *good* (75% or more), *average* (at least 50%) or *poor* (below 50%).
+- The figures are updated at most once an hour, so your latest jobs may not be included yet. The banner is not shown at your first login.
+
+💡 If your rating is poor, see [common causes of poor job efficiency and how to fix them](https://docs.csc.fi/support/faq/poor-job-efficiency/).
 
 ## More information
 
-💡 You can read more about [array jobs](https://docs.csc.fi/computing/running/array-jobs) and [seff and sacct](https://docs.csc.fi/support/faq/how-much-memory-my-job-needs/) in Docs CSC.
+💡 Read more in Docs CSC:
+
+- [Performance analysis with `seff`, the Job monitoring app and the efficiency banner](https://docs.csc.fi/supercomputing/performance/)
+- [How to estimate the memory needs of a job](https://docs.csc.fi/support/faq/how-much-memory-my-job-needs/)
+- [Array jobs](https://docs.csc.fi/supercomputing/running/array-jobs/)

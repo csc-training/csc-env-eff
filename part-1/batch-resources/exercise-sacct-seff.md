@@ -13,11 +13,17 @@ permalink: /hands-on/batch_resources/exercise_sacct_and_seff.html
 
 ## What were my recent jobs?
 
-Using the commands shown in the previous tutorial, list your jobs from the past
-month and print out enough details so that you can remember the purpose of the
-jobs (perhaps job ID, the name, partition, start time, allocated cores, used
-and requested memory). The job ID could be connected to Slurm output files, if
-you still have those available.
+Start with the
+[Job monitoring app](https://docs.csc.fi/supercomputing/performance/#job-monitoring-app)
+in the [Roihu web interface](https://www.roihu.csc.fi) (*Jobs* > *Job
+monitoring*). It lists your completed jobs from the last 60 days with their CPU,
+memory and GPU efficiency.
+
+Then, using the `sacct` command shown in the previous tutorial, list your jobs
+from the past few days and print out enough details so that you can remember the
+purpose of the jobs (perhaps job ID, the name, partition, start time, allocated
+cores, used and requested memory). The job ID could be connected to Slurm output
+files, if you still have those available.
 
 Some tips:
 
@@ -31,7 +37,7 @@ Some tips:
   it from the Slurm accounting database. For example,
 
   ```bash
-  sacct -S 2022-11-01 > sacct_output.txt
+  sacct -S YYYY-MM-DD > sacct_output.txt    # replace YYYY-MM-DD
   ```
 
 * Work with this file using your favorite tools (e.g. `more` or `less`) to look
@@ -48,7 +54,14 @@ Some things to look for:
 * Take a sample of some parallel jobs (based on the `sacct` output parameters
   you should be able to find representative jobs for each type that you've been
   running recently) and use `seff` to look for the CPU Efficiency.
-* If you requested GPU resources, did those jobs really use the GPUs efficiently? (also shown with `seff`)
+* If you requested GPU resources, did those jobs really use the GPUs efficiently?
+  (also shown with `seff`)
+* Open the reports of your least efficient jobs in the Job monitoring app. Was
+  the usage steady throughout the job? Were all reserved GPUs in use? Was there
+  a lot of I/O wait?
+* What does the efficiency banner say when you log in to Roihu with SSH? If your
+  rating is poor, look for the reason in the
+  [common causes of poor job efficiency](https://docs.csc.fi/support/faq/poor-job-efficiency/).
 
 Use this information to set the resource requests for similar new jobs. You can
 also look in [MyCSC](https://my.csc.fi) for previous (monthly) usage per project.
