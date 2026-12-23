@@ -1,62 +1,55 @@
 # Convert Markdown into HTML, preview, and publish
 
-## Copy the Singularity tool image to Puhti
+## Get the slidefactory container image
 
-- Copy e.g. to `$HOME/bin`, which is used in the examples below.
-- Initialize Allas with project_2001659 (see below, works only for CSC
-  staff).
-- To get the container image, use `a-get pandocTool/pandoc-env-eff.sif` for the
-  EuroCC slide theme with navigation icons (contains also the old theme).
-- Give execute permissions: `chmod u+x pandoc-env-eff.sif`.
-
-> Alternatively: If you don't have Allas access, use
-`wget https://a3s.fi/pandocTool/pandoc-env-eff.sif`
-
-## Copy the theme and other dependencies to local directory (in Puhti)
-
-Note! The following recipe may not work smoothly on Puhti after RHEL8 update.
-You can use the following command instead as a temporary fix to generate HTML
-files:
+The slides are built with
+[slidefactory](https://github.com/csc-training/slidefactory) and its `eurocc`
+theme. Pull the container image, e.g. to `$HOME/bin`:
 
 ```bash
-apptainer exec -B $PWD pandoc-env-eff.sif /slidetools/convert.sh -s -t csc-eurocc-2019 01_my_lecture.md
+apptainer pull $HOME/bin/slidefactory.sif docker://ghcr.io/csc-training/slidefactory:3.7.0
 ```
 
-In this case, make sure to copy the Pandoc container to the directory where you
-are working.
+## Build the slides
 
-Otherwise, the instructions are as follows:
+Go to the `_slides` directory of your clone of
+`https://github.com/csc-training/csc-env-eff` and run:
 
-1. Go the same directory as the source `.md` files. If you haven't yet cloned
-   the repository, do so: `git clone https://github.com/csc-training/csc-env-eff`.
-   Note, this must be a subfolder in your `$HOME`.
-2. Run command:
+- Self-contained HTML (images and other resources embedded):
 
-   ```bash
-   apptainer exec $HOME/bin/pandoc-env-eff.sif /bin/sh -c "cp -r /slidetools/* ."
-   ```
+  ```bash
+  $HOME/bin/slidefactory.sif slides --theme eurocc --format html-embedded 01_my_lecture.md
+  ```
 
-3. Now you can transform the `.md` files to `.html` faster and without font
-   embedding using a simple command (include `-t csc-eurocc-2019` to use the
-   correct theme):
+- Regular HTML (needs internet access to display):
 
-   ```bash
-   $HOME/bin/pandoc-env-eff.sif -t csc-eurocc-2019 01_my_lecture.md
-   ```
+  ```bash
+  $HOME/bin/slidefactory.sif slides --theme eurocc --format html 01_my_lecture.md
+  ```
 
-4. To create a self-contained HTML *slide* page, add `-s`:
+- PDF:
 
-   ```bash
-   $HOME/bin/pandoc-env-eff.sif -s -t csc-eurocc-2019 01_my_lecture.md
-   ```
+  ```bash
+  $HOME/bin/slidefactory.sif slides --theme eurocc --format pdf 01_my_lecture.md
+  ```
 
-5. To create the whole slide deck, add your page to the top of the Makefile
-   at `csc-env-eff/_slides/Makefile` and run `make`.
+To build the whole slide deck, add your page to the top of the Makefile at
+`csc-env-eff/_slides/Makefile` and run `make` (PDFs) or `make intoAllas`
+(self-contained HTML files, uploaded to Allas). If `slidefactory.sif` is not
+in your `PATH`, run e.g. `make SLIDEFACTORY=$HOME/bin/slidefactory.sif`.
 
-> Note, don't publish the theme and slidefactory accessory files, just the
-HTML. Note also that `a-publish` will not _overwrite_ files in Allas by
-default, so you'll need to use `a-put --override` or delete the file in Allas
-first.
+The title slide is generated from the front matter of the file:
+
+```yaml
+---
+title: "My lecture"
+license: by-sa
+license-note: "All materials (c) 2020-2026 by CSC – IT Center for Science Ltd. This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 Unported License."
+lang: en
+---
+```
+
+> Note, publish just the HTML files.
 
 ## Speed up testing how the slides look like directly from Puhti
 

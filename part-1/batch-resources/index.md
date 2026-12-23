@@ -13,5 +13,5 @@ has_toc: false
 
 ## 6.2 Tutorials and exercises
 
-1. [Essential tutorial - Understanding resource usage with `sacct` and `seff`]({{ site.baseurl }}{% link part-1/batch-resources/tutorial-sacct-seff.md %})
+1. [Essential tutorial - Understanding resource usage of finished jobs]({{ site.baseurl }}{% link part-1/batch-resources/tutorial-sacct-seff.md %})
 2. [Exercise - Find your past job resource usage]({{ site.baseurl }}{% link part-1/batch-resources/exercise-sacct-seff.md %})

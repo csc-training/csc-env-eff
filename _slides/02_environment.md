@@ -1,20 +1,9 @@
 ---
-theme: csc-eurocc-2019
+title: "Brief introduction to HPC environments"
+license: by-sa
+license-note: "All materials (c) 2020-2026 by CSC – IT Center for Science Ltd. This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 Unported License."
 lang: en
 ---
-
-# Brief introduction to HPC environments {.title}
-
-<div class="column">
-![](https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-sa.png)
-</div>
-<div class="column">
-<small>
-All materials (c) 2020-2026 by CSC – IT Center for Science Ltd.
-This work is licensed under a **Creative Commons Attribution-ShareAlike** 4.0
-Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creativecommons.org/licenses/by-sa/4.0/)
-</small>
-</div>
 
 # Notes on vocabulary
 
@@ -73,6 +62,6 @@ Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creati
 | Pre-installed apps | [100+](https://docs.csc.fi/apps/by_availability/#roihu) | [See here](https://docs.lumi-supercomputer.eu/software/)
 | Cores per node              | 64-384 | 128
 | Job size (min-max cores)    | 1-23040    | 1-65536
-| Memory per node (GiB)       | 384-6144 | 256-1024
+| Memory per node (GiB)       | 768-6144 | 256-1024
 | GPU cards          | 528 (GH200) | 11912 (MI250X)
 | Nodes with NVMe (CPU+GPU) | 486+132  | 8+8

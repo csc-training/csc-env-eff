@@ -15,27 +15,31 @@ LECTURES= \
 csc-env.md
 # csc-env.md creates the index for allas
 
-TITLE=Title.pdf
-
-PRESS=csc-env-press.pdf
-HANDOUT=csc-env--handout.pdf
-
-#PANDOC=$(HOME)/bin/pandoc-eurocc.sif
-PANDOC=pandoc-eurocc.sif   # Cases when pandoc is elsewhere and that folder is in PATH
+# slidefactory container image, https://github.com/csc-training/slidefactory
+# Get it with: apptainer pull slidefactory.sif docker://ghcr.io/csc-training/slidefactory:3.7.0
+SLIDEFACTORY=slidefactory.sif   # Assumes the image is in PATH; otherwise give the full path
+THEME=eurocc
 
 HTMLS:=$(patsubst %.md,%.html,$(LECTURES))
+# Every .md file in this directory, including ones not in LECTURES
+ALL_HTMLS:=$(patsubst %.md,%.html,$(wildcard *.md))
 PDFS:=$(patsubst %.md,%.pdf,$(LECTURES))
 
-all: $(PDFS)
-	echo -c $(TITLE) -o $(PRESS) -h $(HANDOUT) -- $(PDFS)
+# Default: build HTML from every .md file (add -j4 to run in parallel)
+html: $(ALL_HTMLS)
 
+# Build a PDF of each lecture
+pdf: $(PDFS)
+
+# slidefactory names embedded output *.embedded.html; rename it to *.html
 %.html:%.md
-	$(PANDOC) -s $<
+	$(SLIDEFACTORY) slides --theme $(THEME) --format html-embedded $<
+	mv $*.embedded.html $@
 
-%.pdf:%.html
-	echo $<
+%.pdf:%.md
+	$(SLIDEFACTORY) slides --theme $(THEME) --format pdf $<
 
-.PHONY: clean
+.PHONY: html pdf intoAllas clean
 
 # Note, set up allas-conf first!
 intoAllas: $(HTMLS)
@@ -43,6 +47,4 @@ intoAllas: $(HTMLS)
 	a-put -n --override -b CSC_training $(HTMLS)
 
 clean:
-	-/bin/rm -f $(HTMLS) $(PDFS) $(PRESS) $(HANDOUT) *~
-
-.PRECIOUS: %.html
+	-/bin/rm -f $(ALL_HTMLS) $(PDFS) *.embedded.html *~

@@ -1,22 +1,9 @@
 ---
-theme: csc-eurocc-2019
+title: "Installing own software"
+license: by-sa
+license-note: "All materials (c) 2020-2026 by CSC – IT Center for Science Ltd. This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 Unported License."
 lang: en
 ---
-
-# Installing own software {.title}
-
-This topic is about installing your own software on the CSC servers.
-
-<div class="column">
-![](https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-sa.png)
-</div>
-<div class="column">
-<small>
-All materials (c) 2020-2026 by CSC – IT Center for Science Ltd.
-This work is licensed under a **Creative Commons Attribution-ShareAlike** 4.0
-Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creativecommons.org/licenses/by-sa/4.0/)
-</small>
-</div>
 
 # The one-slide lecture
 
@@ -90,7 +77,7 @@ Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creati
 
 # Installation methods: Containers
 
-- [Containerization](09_singularity.html) is an efficient method to install software and their dependencies
+- [Containerization](10_singularity.html) is an efficient method to install software and their dependencies
   - Very easy if a ready-made container is available
 - Recommended particularly for software with complex dependencies
 

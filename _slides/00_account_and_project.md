@@ -1,22 +1,9 @@
 ---
-theme: csc-eurocc-2019
+title: "CSC Accounts and Projects"
+license: by-sa
+license-note: "All materials (c) 2020-2026 by CSC – IT Center for Science Ltd. This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 Unported License."
 lang: en
 ---
-
-# CSC Accounts and Projects {.title}
-
-This topic explains what CSC accounts and projects are and how to manage them.
-
-<div class="column">
-![](https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-sa.png)
-</div>
-<div class="column">
-<small>
-All materials (c) 2020-2026 by CSC – IT Center for Science Ltd.
-This work is licensed under a **Creative Commons Attribution-ShareAlike** 4.0
-Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creativecommons.org/licenses/by-sa/4.0/)
-</small>
-</div>
 
 # CSC account
 

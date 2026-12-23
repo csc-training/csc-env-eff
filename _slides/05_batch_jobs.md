@@ -1,20 +1,9 @@
 ---
-theme: csc-eurocc-2019
+title: "The batch job system in CSC's HPC environment"
+license: by-sa
+license-note: "All materials (c) 2020-2026 by CSC – IT Center for Science Ltd. This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 Unported License."
 lang: en
 ---
-
-# The batch job system in CSC's HPC environment {.title}
-
-<div class="column">
-![](https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-sa.png)
-</div>
-<div class="column">
-<small>
-All materials (c) 2020-2026 by CSC – IT Center for Science Ltd.
-This work is licensed under a **Creative Commons Attribution-ShareAlike** 4.0
-Unported License, [http://creativecommons.org/licenses/by-sa/4.0/](http://creativecommons.org/licenses/by-sa/4.0/)
-</small>
-</div>
 
 # What is a batch job? 1/2
 
@@ -155,7 +144,7 @@ srun echo "Hello $USER! You are on node $HOSTNAME"
 
 - A parallel job distributes the calculation over several cores in order to achieve a shorter wall-clock time (and/or a larger allocatable memory)
    - The total computational problem is divided into subtasks, which are processed by each core in parallel
-- There are two major parallelization standards: [OpenMP](https://en.wikipedia.org/wiki/OpenMP) and [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface)
+- There are two major parallel programming models: Shared-memory programming (e.g., [OpenMP](https://en.wikipedia.org/wiki/OpenMP), POSIX threads) and message-passing programming (e.g., [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) and its language bindings such as mpi4py)
    - Note, depending on the parallelization scheme there is a slight difference between _how_ the resource reservation is done
 - Batch job scripts for Roihu ([how to create](https://docs.csc.fi/computing/running/creating-job-scripts-roihu/) and [examples](https://docs.csc.fi/computing/running/example-job-scripts-roihu/)) and LUMI ([quickstart](https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/slurm-quickstart/), [CPU](https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/lumic-job/) and [GPU examples](https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/lumig-job/))
 - **The best starting point:** [Software specific batch scripts in Docs CSC](https://docs.csc.fi/apps/)
