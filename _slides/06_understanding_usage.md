@@ -52,35 +52,37 @@ lang: en
 </div>
 <div class="column">
 ![](img/seff-output-new.png "Seff output of a full-node CPU job"){width=90%}
+
+- For running jobs, only finished job steps launched with `srun` are included
 </div>
-
-# `seff`: things to note
-
-- Check the job state first: a failed job may show misleading efficiencies
-- `seff` works also for running jobs, but only includes finished job steps launched with `srun`
-   - Rerun `seff` after the job has ended to get the complete figures
-- If a job has several tasks, memory usage is an _estimated maximum_
-   - Peak of the largest task multiplied by the number of tasks
-- If CPU efficiency seems too low, look at the completion time
-   - Some applications also print timing data in log files
 
 # `seff`: GPU jobs
 
-```text
-GPU load
-      Hostname        GPU Id      Mean (%)    stdDev (%)       Max (%)
-        rg1101             0         81.34          8.65         85.00
-------------------------------------------------------------------------
-GPU memory
-      Hostname        GPU Id    Mean (GiB)  stdDev (GiB)     Max (GiB)
-        rg1101             0          5.39          0.36          5.42
-```
-
-- For GPU jobs, `seff` also reports the load, memory and energy usage of each GPU
+<div class="column">
+- `seff` also reports the load and memory usage of each GPU
+   - On Roihu also energy usage
    - Not available for very short jobs
 - GPU load is the share of time the GPU was busy
    - _Not_ how much of its computing capacity was used
-- Here, the mean load of 81% is OK, but not ideal
+- GPU usage OK in this example
+   - Low CPU and memory efficiency are fine here
+</div>
+<div class="column">
+![](img/gpu-seff.png "seff output of a GPU job on Puhti"){width=90%}
+</div>
+
+# `seff`: failed job
+
+<div class="column">
+- Check the job state first
+   - This job ran out of memory and was killed
+   - Memory efficiency is over 100%: request more memory
+- CPU efficiency is very low, but the job was killed before doing much work
+   - Fix the memory request and rerun before judging CPU usage
+</div>
+<div class="column">
+![](img/seff-oom.png "seff output on Puhti when memory runs out"){width=90%}
+</div>
 
 # Job monitoring app: overview of your jobs
 
@@ -98,7 +100,7 @@ GPU memory
 
 <div class="column">
 - Select a job ID to open its report
-   - Are your requests reasonable?
+   - Flags poor resource requests
    - Charts of CPU, memory and GPU usage, and I/O wait
 - Reveals problems that a single number hides:
    - Only some of the GPUs are used
@@ -107,8 +109,6 @@ GPU memory
 </div>
 <div class="column">
 ![](img/job-monitoring-gpu-load.png "Load of four GPUs during a job in the Job monitoring app"){width=95%}
-
-<small>Image: [Docs CSC](https://docs.csc.fi/support/tutorials/ml-guide/gpu/), CC BY 4.0</small>
 </div>
 
 # Efficiency banner at login
@@ -123,6 +123,7 @@ GPU memory
 
 - Job efficiency is the _highest_ of its CPU, memory and GPU efficiency
    - A job counts as efficient if this is at least 50%
+   - Even a "good" rating can hide wasted cores or memory: check also individual jobs
 - Rating is based on the last month: good (at least 75%), average (50–75%) or poor (below 50%)
 - Interactive partitions are not counted, and the data is updated at most once an hour
 
@@ -147,66 +148,24 @@ GPU memory
    - **Don't** query long time intervals or run `sacct` in a loop/using `watch` as this will degrade the performance of the system for all users
    - For an overview of your past jobs, use the Job monitoring app instead
 
-# Billing Units
+# Wasted resources cost Billing Units
 
-- CPU jobs, GPU jobs and storage each consume their own type of [Billing Units](https://docs.csc.fi/accounts/billing/)
-- BUs are a property of computing projects, not users
-- Monitor the BU usage of your project(s) from the command-line with `csc-projects`
-   - For help/options, try `csc-projects -h`
-- Batch job billing scheme:
-   - Resources: billed based on what you **reserve**, even if not used
-   - Time allocated: Resources are billed based on the actual (wall) _time_ a job has **used**, not the reserved maximum time
-
-# Applying for Billing Units
-
-- Billing Units can be applied via the [Projects page in MyCSC](https://my.csc.fi/welcome)
-   - Please acknowledge using CSC resources in your publications
-   - Please also inform us about your work by adding your publications to the resource application!
-- Academic usage is one of the [free-of-charge use cases](https://research.csc.fi/free-of-charge-use)
-- You can estimate [usage with the online billing calculator](https://research.csc.fi/resources/billing-unit-applications/#buc)
-   - The calculator can also be used to estimate the value of the resources
-- For companies interested in using CSC's HPC services, please see our [services for commercial use](https://research.csc.fi/commercial-use/)
-   - [LUMI](https://www.lumi-supercomputer.eu/) has a substantial amount of [affordable](https://csc.fi/en/about-us/customers/high-performance-computing-for-companies/#service-price-list) computing resources (especially GPUs) available for industrial use!
-
-# BUs are also a metric for comparing usage efficiency
-
-- Each resource type has its own BU type and rate
-   - CPU jobs: billed by cores **or** memory, whichever costs more
-      - 1 core hour = 0.75 CPU BU, 1 GiB hour of memory = 0.375 CPU BU, 1 full M node hour = 288 CPU BU
-   - 1 GPU hour = 200 GPU BU (cores and memory included)
-   - Reserved fast local storage costs 0.02 BU/GiB-h. `$TMPDIR` is free.
-      - Applies to both [node-local NVMe](https://docs.csc.fi/supercomputing/disk/#reserved-local-scratch-storage) and [disaggregated storage](https://docs.csc.fi/supercomputing/disk/#disaggregated-storage)
-   - Storage is billed per TiB of stored data (not quota)
-      - `/scratch` 6 BU/TiB-h, `/projappl` and home 10 BU/TiB-h
-      - Allas 1.05 BU/TiB-h (≈ 9200 BU per TiB per year)
-   - More billing info in Docs CSC: [Roihu](https://docs.csc.fi/supercomputing/hpc-billing/), [other services](https://docs.csc.fi/accounts/billing/), [LUMI](https://docs.lumi-supercomputer.eu/runjobs/lumi_env/billing/)
+- Jobs are billed for the resources you **reserve**, even if not used
+   - But only for the time the job actually runs, not the reserved maximum time
+- CPU jobs are billed by cores **or** memory, whichever costs more
+   - Reserving too much memory can make your job more expensive
+- GPU jobs are billed by the number of GPUs
+- `seff` shows the BUs a job consumed: use it to compare different setups
+   - For example CPUs vs. GPUs: 1 GPU hour costs as much as about 267 core hours
+- Check the BU balance of your projects with `csc-projects`
+- [Docs CSC: Billing rates on Roihu](https://docs.csc.fi/supercomputing/hpc-billing/)
 
 # Before starting large-scale calculations
 
-- Check how the software and your actual input performs
-    - Common job errors are caused by typos in batch/input scripts
-- Use short runs in the queue `--partition=test` to check that the input works and that the resource requests are interpreted correctly
-- Check the output of the `seff` command or the Job monitoring app to ensure that CPU and memory efficiencies are as high as possible
-    - It's OK if a job is (occasionally) killed due to insufficient resource requests: just adjust and rerun/restart
-    - It's _much worse_ to always run with excessively large requests "just in case"
-
-# Parallelizing your workflow
-
-- There are multiple ways to parallelize your workflow
-   - Maybe several smaller jobs are better than one large (task farming)?
-   - Is there a more efficient code or algorithm?
-   - Is the file I/O slowing you down (lots of read/write operations)?
-- Optimize usage considering single job wall-time, overall used CPU time, I/O
-- [Docs CSC: Guidelines for high-throughput computing](https://docs.csc.fi/supercomputing/running/throughput/)
-
-# Reserving and optimizing batch job resources
-
-- **Important resource requests that should be monitored are:**
-   - [Memory requirements](https://docs.csc.fi/support/faq/how-much-memory-my-job-needs/)
-   - [Disk workload](https://docs.csc.fi/supercomputing/disk/#temporary-local-disk-areas)
-   - [GPU efficiency](https://docs.csc.fi/supercomputing/usage-policy/#gpu-nodes)
-   - [Scaling of a job over several cores and nodes](https://docs.csc.fi/supercomputing/running/performance-checklist/#perform-a-scaling-test)
-      - Parallel jobs must always benefit from all requested resources
-      - When you double the number of cores, the job should run _at least_ 1.5x faster
-- Use `seff` and the Job monitoring app, and pay attention to the efficiency banner
+- Test your actual input with short runs in the `test` or `gputest` partition
+- Check the efficiency with `seff` or the Job monitoring app, and adjust your requests
+   - It's OK if a job is (occasionally) killed due to insufficient [memory](https://docs.csc.fi/support/faq/how-much-memory-my-job-needs/) or time: just adjust and rerun
+   - It's _much worse_ to always run with excessively large requests "just in case"
+- Scale up only if the job benefits from all requested resources
+   - When you double the number of cores, the job should run _at least_ 1.5x faster
 - To find bottlenecks in your own code, use [profiling tools](https://docs.csc.fi/supercomputing/performance/#profiling-tools)
