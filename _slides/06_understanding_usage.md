@@ -16,7 +16,6 @@ lang: en
 
 <div class="column">
 - A single node can host many jobs from different users
-- Different jobs need different resources
 - Typically, the cores run out before the memory does
 - Sometimes a job uses only one core, but will consume all memory
    - No further jobs will fit in the node
