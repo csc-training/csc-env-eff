@@ -123,7 +123,7 @@ lang: en
 
 - Job efficiency is the _highest_ of its CPU, memory and GPU efficiency
    - A job counts as efficient if this is at least 50%
-   - Even a "good" rating can hide wasted cores or memory: check also individual jobs
+   - Even a "good" rating can hide wasted cores or memory: also check individual jobs
 - Rating is based on the last month: good (at least 75%), average (50–75%) or poor (below 50%)
 - Interactive partitions are not counted, and the data is updated at most once an hour
 

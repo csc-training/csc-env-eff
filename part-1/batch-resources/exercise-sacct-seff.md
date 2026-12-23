@@ -37,7 +37,8 @@ Some tips:
   it from the Slurm accounting database. For example,
 
   ```bash
-  sacct -S YYYY-MM-DD > sacct_output.txt    # replace YYYY-MM-DD
+  # replace YYYY-MM-DD
+  sacct -S YYYY-MM-DD -o jobid,jobname,partition,start,elapsed,alloccpus,reqmem,maxrss,state > sacct_output.txt
   ```
 
 * Work with this file using your favorite tools (e.g. `more` or `less`) to look
@@ -45,23 +46,27 @@ Some tips:
 
 ## Look for patterns or anomalies
 
-Some things to look for:
+In the Job monitoring app, find the jobs that need attention:
+
+* Which of your jobs have the lowest CPU, memory or GPU efficiency?
+* Open the reports of these jobs. Was the usage steady throughout the job? Were
+  all reserved GPUs in use? Was there a lot of I/O wait?
+
+Use `seff` to look at the details of these jobs:
+
+* Was the memory request appropriate?
+* Did you request a suitable amount of time?
+* If you have run parallel jobs, did they use all the reserved cores
+  efficiently?
+* How many Billing Units did the jobs consume?
+
+Use the `sacct` listing to look at your jobs as a whole:
 
 * Did some jobs fail? If so, why?
-* How long did the jobs take?
-* Did you request a suitable amount of time?
-* Was the memory request appropriate?
-* Take a sample of some parallel jobs (based on the `sacct` output parameters
-  you should be able to find representative jobs for each type that you've been
-  running recently) and use `seff` to look for the CPU Efficiency.
-* If you requested GPU resources, did those jobs really use the GPUs efficiently?
-  (also shown with `seff`)
-* Open the reports of your least efficient jobs in the Job monitoring app. Was
-  the usage steady throughout the job? Were all reserved GPUs in use? Was there
-  a lot of I/O wait?
-* What does the efficiency banner say when you log in to Roihu with SSH? If your
-  rating is poor, look for the reason in the
-  [common causes of poor job efficiency](https://docs.csc.fi/support/faq/poor-job-efficiency/).
+* How long did the jobs take? Did you run many very short jobs?
+
+If you find inefficient jobs, look for the reason in the
+[common causes of poor job efficiency](https://docs.csc.fi/support/faq/poor-job-efficiency/).
 
 Use this information to set the resource requests for similar new jobs. You can
 also look in [MyCSC](https://my.csc.fi) for previous (monthly) usage per project.
