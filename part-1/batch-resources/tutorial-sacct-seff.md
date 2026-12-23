@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Understanding resource usage with sacct and seff
+title: Understanding resource usage of finished jobs
 parent: 6. Batch job resource usage
 grand_parent: Part 1
 nav_order: 1
@@ -9,13 +9,15 @@ has_toc: false
 permalink: /hands-on/batch_resources/tutorial_sacct_and_seff.html
 ---
 
-# Using `sacct` and `seff` to understand resource usage of finished jobs
+# Understanding resource usage of finished jobs
 
-💬 In this tutorial we look at the `seff` and `sacct` commands. The tutorial should be done on Roihu.
+💬 In this tutorial we look at the `seff` and `sacct` commands, and the Job monitoring app in the Roihu web interface. The tutorial should be done on Roihu.
 
 💭 `seff` shows detailed data on used resources in an easy-to-read format, but can only show one job at a time.
 
 💭 `sacct` is useful when you want to look at a listing of jobs, but by default it only shows minimal data.
+
+💭 The [Job monitoring app](https://docs.csc.fi/supercomputing/performance/#job-monitoring-app) shows the efficiency of your recent jobs, and how their resource usage changed over time.
 
 ## Get details about batch jobs
 
@@ -70,7 +72,7 @@ permalink: /hands-on/batch_resources/tutorial_sacct_and_seff.html
    ```bash
    #!/bin/bash
    #SBATCH --account=<project>      # Choose the billing project. Has to be defined!
-   #SBATCH --time=00:01:30          # Maximum duration of the job. Max: depends of the partition.
+   #SBATCH --time=00:01:30          # Maximum duration of the job. Max: depends on the partition.
    #SBATCH --partition=small        # Job queues: test, interactive, small, medium, large, longrun, hugemem, hugemem_longrun
    #SBATCH --job-name=array_job     # Name of the job visible in the queue.
    #SBATCH --output=out_%A_%a.txt   # Name of the output-file.
@@ -131,20 +133,24 @@ permalink: /hands-on/batch_resources/tutorial_sacct_and_seff.html
    seff <slurmjobid>_5    # replace <slurmjobid> with the actual job ID
    ```
 
+   - What is the state of the job? Check this first, as the efficiency values of a failed job can be misleading.
+   - How much of the requested memory did the job use?
+   - How does the wall-clock time compare to the requested time?
+
 4. Try `sacct` with the `-o` option (discussed above). This time add the fields `reqmem` (requested memory) and `timelimit` (requested time):
 
    ```bash
    sacct -o jobname,jobid,reqmem,maxrss,timelimit,elapsed,state -j <slurmjobid>    # replace <slurmjobid> with the actual job ID
    ```
 
-💭 Note that in this case we can not use the `-X` option as we want to see the memory usage for each step.
+   💭 Note that in this case we cannot use the `-X` option as we want to see the memory usage for each step.
 
 ## Adjusting the job-file
 
 1. Look at the error messages produced by the failed jobs.
-2. When you know which sub jobs failed and why, adjust the resource requests as necessary.
+2. When you know which sub jobs failed and why, adjust the resource requests in `array.sh` as necessary.
 
-   ☝🏻 If you have limited time, you can skip to step 4 and use the job ID `1225699` (it is the same job with adjusted resource requests).
+   ☝🏻 If you have limited time, you can skip to step 5 and use the job ID `1225699` (it is the same job with adjusted resource requests).
 
    - Change time and memory reservations:
 
@@ -153,14 +159,55 @@ permalink: /hands-on/batch_resources/tutorial_sacct_and_seff.html
    #SBATCH --mem=2000
    ```
 
-3. Re-run the failed sub jobs:
+   💡 All sub jobs of an array job get the same resources, so here we increase both time and memory for simplicity. In your own work, increase only the resource that ran out. If the sub jobs have very different needs, submit them as separate jobs.
+
+3. Select only the failed sub jobs to be rerun:
 
    ```bash
    #SBATCH --array=3,5    # Specify which ones to run
    ```
 
-4. Use `seff` and `sacct` to look at the jobs. How much memory and time did they use?
+4. Submit the modified script, and make note of the new job ID:
+
+   ```bash
+   sbatch array.sh
+   ```
+
+5. When the jobs have finished, use `seff` and `sacct` to look at them.
+
+   - Did the jobs finish successfully this time?
+   - How much memory and time did they use? Are the new requests reasonable?
+
+## Examining the jobs in the Job monitoring app
+
+☝🏻 The app shows only your own jobs. If you skipped running the test jobs, look at some other job you have run recently.
+
+1. Log in to the [Roihu web interface](https://www.roihu.csc.fi).
+2. Select *Jobs* > *Job monitoring* in the top navigation bar. The app lists your completed jobs from the last 60 days.
+3. Find the sub jobs of your array jobs and check their CPU and memory efficiency (columns *CPU %* and *Mem %*). Values below 50% are red, values from 50% to below 75% are yellow, and values of 75% or more are green.
+
+   ☝🏻 Reports become available a few minutes after a job has finished. Jobs that ran for less than a minute are not recorded, so some sub jobs may be missing.
+
+4. Select a job ID to open the report of that job.
+
+   - Does the report say that your resource requests need attention?
+   - How did the memory usage change during the job?
+   - Are the efficiency values close to those given by `seff`? Small differences are normal, because the two tools measure the usage in different ways.
+
+## Checking your overall efficiency
+
+1. Log in to Roihu with SSH and find the [efficiency banner](https://docs.csc.fi/supercomputing/performance/#efficiency-banner-at-login). It is not shown at your first login, and your latest jobs may not be included yet.
+2. What is your rating? How many of your jobs from the last month were efficient?
+3. Use the Job monitoring app to find your least efficient jobs.
+
+   ☝🏻 Do this even if your rating is good. The banner uses the highest of the CPU, memory and GPU efficiency of each job, so a good rating can hide wasted cores or memory.
+
+💡 If your efficiency is poor, see [common causes of poor job efficiency and how to fix them](https://docs.csc.fi/support/faq/poor-job-efficiency/).
 
 ## More information
 
-💡 You can read more about [array jobs](https://docs.csc.fi/computing/running/array-jobs) and [seff and sacct](https://docs.csc.fi/support/faq/how-much-memory-my-job-needs/) in Docs CSC.
+💡 Read more in Docs CSC:
+
+- [Performance analysis with `seff`, the Job monitoring app and the efficiency banner](https://docs.csc.fi/supercomputing/performance/)
+- [How to estimate the memory needs of a job](https://docs.csc.fi/support/faq/how-much-memory-my-job-needs/)
+- [Array jobs](https://docs.csc.fi/supercomputing/running/array-jobs/)
